@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-soft: #f7fff7;
+  --bg-warm: #fff9f1;
+  --text-main: #113021;
+  --card: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  color: var(--text-main);
+  background: radial-gradient(circle at top right, var(--bg-warm), #f2fbf4 35%, #eef8f2 60%, #e8f4ec 100%);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}

@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: grocery-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/grocery_db}
+    username: ${DB_USERNAME:grocery}
+    password: ${DB_PASSWORD:grocery}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_AUTH:false}
+          starttls:
+            enable: ${MAIL_TLS:false}
+  cache:
+    type: ${CACHE_TYPE:simple}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-secret-key-to-a-very-long-random-string-for-production}
+    access-token-expiration-minutes: ${JWT_ACCESS_EXP_MIN:30}
+    refresh-token-expiration-days: ${JWT_REFRESH_EXP_DAYS:7}
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  upload:
+    dir: ${UPLOAD_DIR:uploads}
+  seed:
+    admin-email: ${SEED_ADMIN_EMAIL:admin@grocery.local}
+    admin-password: ${SEED_ADMIN_PASSWORD:Admin@123}
+
+logging:
+  level:
+    root: INFO
+    com.grocery.app: DEBUG

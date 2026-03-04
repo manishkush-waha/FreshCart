@@ -1,0 +1,75 @@
+name: "Makush"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: grocery-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: grocery_db
+      POSTGRES_USER: grocery
+      POSTGRES_PASSWORD: grocery
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: grocery-redis
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: grocery-mailhog
+    restart: unless-stopped
+    ports:
+      - '1025:1025'
+      - '8025:8025'
+
+  backend:
+    build:
+      context: ./backend
+    container_name: grocery-backend
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - redis
+      - mailhog
+    environment:
+      SERVER_PORT: 8080
+      DB_URL: jdbc:postgresql://postgres:5432/grocery_db
+      DB_USERNAME: grocery
+      DB_PASSWORD: grocery
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      CACHE_TYPE: redis
+      MAIL_HOST: mailhog
+      MAIL_PORT: 1025
+      JWT_SECRET: Z3JvY2VyeS1hcHAtc3VwZXItc2VjdXJlLWFuZC1sb25nLWtleS0yMDI2LTAzLTA0
+      FRONTEND_URL: http://localhost:5173
+      UPLOAD_DIR: /app/uploads
+      SEED_ADMIN_EMAIL: admin@grocery.local
+      SEED_ADMIN_PASSWORD: Admin@123
+    ports:
+      - '8080:8080'
+    volumes:
+      - uploads_data:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: http://localhost:8080
+    container_name: grocery-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - '5173:80'
+
+volumes:
+  postgres_data:
+  uploads_data:
