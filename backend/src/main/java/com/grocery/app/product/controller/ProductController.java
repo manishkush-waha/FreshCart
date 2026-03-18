@@ -37,11 +37,13 @@ public class ProductController {
             @RequestParam(defaultValue = "createdAt") String sortBy,
             @RequestParam(defaultValue = "desc") String sortDir,
             @RequestParam(required = false) Long categoryId,
+            @RequestParam(required = false, name = "category") Long category,
             @RequestParam(required = false) String q,
             @RequestParam(required = false) BigDecimal minPrice,
             @RequestParam(required = false) BigDecimal maxPrice,
             @RequestParam(required = false) Boolean inStock) {
-        return ResponseEntity.ok(ApiResponse.ok(productService.listProducts(page, size, sortBy, sortDir, categoryId, q, minPrice, maxPrice, inStock)));
+        Long categoryFilter = categoryId != null ? categoryId : category;
+        return ResponseEntity.ok(ApiResponse.ok(productService.listProducts(page, size, sortBy, sortDir, categoryFilter, q, minPrice, maxPrice, inStock)));
     }
 
     @GetMapping("/{id}")
